@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Laundry Denver | Premium Wash & Fold Service | Your Time is Worth More</title>
+    <meta name="description" content="Denver's premium laundromat on Monaco Pkwy. Same-day wash & fold service for busy professionals. Drop off by 10am, pick up same day. New ownership, top-tier Electrolux machines.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ffffff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-primary {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 18px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 10px 10px 0;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 18px 36px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .trust-badge {
+            margin-top: 3rem;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card.featured {
+            border: 3px solid #ff6b35;
+            transform: scale(1.05);
+        }
+
+        .service-card.featured::before {
+            height: 6px;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+            color: #555;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .feature h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .feature p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Denver Section */
+        .denver-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+        }
+
+        .denver-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .denver-text h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+
+        .denver-text p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .denver-highlights {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .denver-highlights li {
+            padding: 12px 0;
+            position: relative;
+            padding-left: 30px;
+            font-size: 1.05rem;
+        }
+
+        .denver-highlights li::before {
+            content: '🏔️';
+            position: absolute;
+            left: 0;
+            top: 12px;
+        }
+
+        /* Loyalty Section */
+        .loyalty {
+            padding: 60px 0;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            text-align: center;
+        }
+
+        .loyalty h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .loyalty p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 20px;
+        }
+
+        .contact-details h4 {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .contact-details p {
+            color: #666;
+            margin: 0;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .services, .why-choose, .denver-section, .contact {
+                padding: 60px 0;
+            }
+
+            .denver-content, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .service-card.featured {
+                transform: none;
+                margin-bottom: 20px;
+            }
+
+            .cta-primary, .cta-secondary {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin: 10px 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card, .feature {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Time is Worth More</h1>
+                <p class="hero-subtitle">Denver's premium laundromat where busy professionals reclaim their weekends. Fresh ownership, top-tier equipment, same-day service.</p>
+                
+                <div style="margin: 2rem 0;">
+                    <a href="tel:303-555-0123" class="cta-primary pulse">Try Wash & Fold Today</a>
+                    <a href="#services" class="cta-secondary">See Our Services</a>
+                </div>
+
+                <div class="trust-badge">
+                    <strong>🕙 Drop off by 10AM, pick up same day</strong><br>
+                    <small>New ownership • Electrolux machines • Monaco Parkway</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Services Designed for Denver Life</h2>
+            
+            <div class="services-grid">
+                <div class="service-card featured">
+                    <div class="service-icon">🧺</div>
+                    <h3>Premium Wash & Fold</h3>
+                    <p>The service that gives you your life back. Professional cleaning with the care your clothes deserve.</p>
+                    <ul class="service-features">
+                        <li>Same-day service for 10AM drop-offs</li>
+                        <li>Eco-friendly detergents & softeners</li>
+                        <li>Activewear expertise (perfect for gym members next door)</li>
+                        <li>Folded to perfection, ready to wear</li>
+                        <li>Starting at $1.75/lb</li>
+                    </ul>
+                    <a href="tel:303-555-0123" class="cta-primary" style="width: 100%; text-align: center;">Start Today</a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>Business Pickup & Delivery</h3>
+                    <p>Partnering with Denver restaurants, salons, and gyms for consistent, reliable commercial laundry.</p>
+                    <ul class="service-features">
+                        <li>Scheduled pickup & delivery</li>
+                        <li>Volume discounts available</li>
+                        <li>Perfect for towels, linens, uniforms</li>
+                        <li>Local business partnership focus</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🏪</div>
+                    <h3>Self-Service Option</h3>
+                    <p>When you prefer to handle it yourself, use our premium Electrolux machines in a clean, safe environment.</p>
+                    <ul class="service-features">
+                        <li>Brand new Electrolux equipment</li>
+                        <li>Multiple machine sizes available</li>
+                        <li>Clean, well-maintained facility</li>
+                        <li>Convenient Monaco Parkway location</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">Why Denver Professionals Choose Magic Laundry</h2>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">✨</div>
+                    <h3>Fresh Start, New Standards</h3>
+                    <p>Under new ownership with a commitment to excellence. We're not your typical laundromat—we're your laundry solution.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Top-Tier Electrolux Equipment</h3>
+                    <p>Industrial-grade machines that are gentle on clothes but tough on stains. Reliability you can count on.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Same-Day Turnaround</h3>
+                    <p>Drop off by 10AM, pick up the same day. Perfect for Denver's fast-paced lifestyle.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Loyalty Rewards Program</h3>
+                    <p>Earn points with every wash. Regular customers save more and get priority service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Denver Section -->
+    <section class="denver-section">
+        <div class="container">
+            <div class="denver-content">
+                <div class="denver-text">
+                    <h2>Built for Denver Living</h2>
+                    <p>We understand Monaco Parkway. We know the apartment complexes across the street don't have in-unit laundry. We see the gym members next door who need their activewear fresh for tomorrow's workout.</p>
+                    <p>This isn't just about washing clothes—it's about understanding Denver's active lifestyle and the reality of urban apartment living.</p>
+                    
+                    <ul class="denver-highlights">
+                        <li>Perfect for Glendale & Cherry Creek apartment dwellers</li>
+                        <li>Activewear expertise for fitness enthusiasts</li>
+                        <li>Understanding of Denver's outdoor lifestyle demands</li>
+                        <li>Convenient Monaco Parkway access</li>
+                    </ul>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 40px; border-radius: 20px; backdrop-filter: blur(10px);">
+                        <h3 style="font-size: 2rem; margin-bottom: 20px;">📍 Find Us</h3>
+                        <p style="font-size: 1.2rem; margin-bottom: 20px;">2283 S Monaco Pkwy, Suite 103<br>Denver, CO 80222</p>
+                        <p style="opacity: 0.9;">Right next to the gym, across from apartment complexes. We didn't choose this location by accident.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loyalty Section -->
+    <section class="loyalty">
+        <div class="container">
+            <h2>Magic Rewards Program</h2>
+            <p>Every wash earns points. Every 10th wash & fold service is 50% off. Priority scheduling for members.</p>
+            <a href="tel:303-555-0123" class="cta-secondary">Ask About Rewards</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Ready to Reclaim Your Time?</h2>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 30px; color: #2c3e50;">Get Started Today</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Call or Text</h4>
+                            <p>(303) 555-0123</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>2283 S Monaco Pkwy, Suite 103<br>Denver, CO 80222</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h4>Hours</h4>
+                            <div class="hours-grid">
+                                <div class="hours-item">
+                                    <span>Mon-Fri:</span>
+                                    <span>6AM-10PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Saturday:</span>
+                                    <span>6AM-10PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span>Sunday:</span>
+                                    <span>7AM-9PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 30px; color: #2c3e50; text-align: center;">Try Wash & Fold Risk-Free</h3>
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 30px; border-radius: 15px; margin-bottom: 20px;">
+                            <h4 style="font-size: 1.5rem; margin-bottom: 10px;">First-Time Customer Special</h4>
+                            <p style="font-size: 1.2rem; margin: 0;">20% off your first wash & fold service</p>
+                        </div>
+                        <p style="color: #666; line-height: 1.6;">Drop off by 10AM, pick up same day. If you're not completely satisfied, we'll make it right or it's free.</p>
+                    </div>
+                    <a href="tel:303-555-0123" class="cta-primary" style="width: 100%; text-align: center; font-size: 1.2rem;">Call Now: (303) 555-0123</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Magic Laundry Denver. Your time is worth more.</p>
+            <p style="margin-top: 10px; opacity: 0.8; font-size: 0.9rem;">2283 S Monaco Pkwy, Suite 103 • Denver, CO 80222 • (303) 555-0123</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
