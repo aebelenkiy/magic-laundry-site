@@ -51,6 +51,20 @@
             text-align: center;
         }
 
+        .logo {
+            width: 400px;
+            height: 400px;
+            margin: 1rem auto 1rem;
+            display: block;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+            object-fit: contain;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
         .hero h1 {
             font-size: clamp(2.5rem, 5vw, 3.8rem);
             font-weight: 700;
@@ -483,6 +497,7 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
+                <img src="logo.png" alt="Magic Laundry Logo" class="logo">
                 <h1>Your Time is Worth More</h1>
                 <p class="hero-subtitle">Denver's premium laundromat where busy professionals reclaim their weekends. Fresh ownership, top-tier equipment, same-day service.</p>
                 
